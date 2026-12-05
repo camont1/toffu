@@ -1,62 +1,48 @@
-# toffu:  Geocoding map tool
+# Toffu — Geocoding Map Tool
 
-Small package to simplify geoprocessing tasks for Public Health
-researchers and general public.
+![Status](https://img.shields.io/badge/status-legacy-orange)
+![Maintenance](https://img.shields.io/badge/maintenance-inactive-red)
+![Functionality](https://img.shields.io/badge/functionality-unverified-lightgrey)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-## Create a virtual environment (venv):
+> [!WARNING]
+> **Legacy and unmaintained project**
+>
+> This project was originally developed for educational purposes
+> and is no longer actively maintained. Its functionality,
+> dependencies, and compatibility with current environments
+> have not been verified.
+>
+> This repository is preserved as a historical reference
+> and is not recommended for production use.
 
-To create a virtual environment run this command in your bash:
-(usually we define the name venv as `.venv`, but you are free to decide what name you want)
-```
-python3 -m venv .name_of_venv
-```
+## About
 
-## Requirements
+Toffu is a Python project originally developed to simplify
+geoprocessing and geocoding tasks, particularly for public
+health researchers.
 
-All requirements are in `requiremenst.txt`. To install you need run this command:
+The project was created as a learning initiative to explore
+geographic data processing, external APIs, and map visualization.
 
-```bash
-pip install -r requirements.txt
-```
+## Original Features
 
-## How to use `pre-commit`
+- Geographic data processing.
+- Address geocoding using Google Maps API.
+- Heatmap generation.
+- Geographic marker visualization.
 
-After install requirements, we need start pre-commit with:
+## Project Status
 
-```bash
-pre-commit install
-```
+| Aspect | Status |
+|---|---|
+| Purpose | Educational |
+| Lifecycle | Legacy |
+| Maintenance | Inactive |
+| Functionality | Unverified |
+| Compatibility | Unverified |
+| Production readiness | Not recommended |
 
-This command need run **JUST ONE TIME**
+## License
 
-If you want run in all project:
-
-```bash
-pre-commit run --all-files
-```
-
-**BUT THIS COMMAND IS NOT NECESSARY** because before we commit the `pre-commit` will be run.
-
-## Basic usage
-
-```python
-import toffu as tf
-
-dataframe = tf.get_dataframe('filename')
-dataframe_withgeoinfo = tf.get_geoinformation(dataframe,key=googleAPIkey)
-```
-
-## Maps
-
-```python
-import toffugeocode as tf
-import toffugeocode.mapa as tfm
-
-df = tfm.get_dataframe('filename')
-df_geo = tfm.get_geoinformation(dataframe,key=googleAPIkey)
-
-# heatmap is also stored @ mapa_heat.html
-mapa,contagem = tfm.get_heatmap(df_geo)
-
-tfm.set_markers(df_geo) # optional
-```
+This project is licensed under the [MIT License](LICENSE).
