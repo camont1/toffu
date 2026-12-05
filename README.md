@@ -43,6 +43,71 @@ geographic data processing, external APIs, and map visualization.
 | Compatibility | Unverified |
 | Production readiness | Not recommended |
 
+## Setup
+
+Run these commands from the repository root. Create and activate a virtual
+environment:
+
+```bash
+python -m venv .venv
+```
+
+On Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install the project dependencies:
+
+```bash
+python -m pip install -r requeriments.txt
+```
+
+To install the pre-commit hooks, run this once after installing the
+dependencies:
+
+```bash
+pre-commit install
+```
+
+You can run the hooks manually against the whole project with:
+
+```bash
+pre-commit run --all-files
+```
+
+## Usage
+
+Load an Excel file and geocode its addresses using a Google Maps API key:
+
+```python
+import toffu as tf
+
+dataframe = tf.get_dataframe("dados.xlsx")
+dataframe_with_geoinfo = tf.get_geoinformation(
+    dataframe, key="YOUR_GOOGLE_MAPS_API_KEY"
+)
+```
+
+Create a heatmap and add markers to it:
+
+```python
+import toffu.mapa as tfm
+
+mapa, contagem = tfm.get_heatmap(dataframe_with_geoinfo)
+tfm.set_markers(mapa, dataframe_with_geoinfo)
+```
+
+The heatmap and marker map are saved as `mapa_heat.html` and
+`mapa_markers.html` in the current directory.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
