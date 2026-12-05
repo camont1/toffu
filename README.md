@@ -1,62 +1,113 @@
-# toffu:  Geocoding map tool
+# Toffu — Geocoding Map Tool
 
-Small package to simplify geoprocessing tasks for Public Health
-researchers and general public.
+![Status](https://img.shields.io/badge/status-legacy-orange)
+![Maintenance](https://img.shields.io/badge/maintenance-inactive-red)
+![Functionality](https://img.shields.io/badge/functionality-unverified-lightgrey)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-## Create a virtual environment (venv):
+> [!WARNING]
+> **Legacy and unmaintained project**
+>
+> This project was originally developed for educational purposes
+> and is no longer actively maintained. Its functionality,
+> dependencies, and compatibility with current environments
+> have not been verified.
+>
+> This repository is preserved as a historical reference
+> and is not recommended for production use.
 
-To create a virtual environment run this command in your bash:
-(usually we define the name venv as `.venv`, but you are free to decide what name you want)
-```
-python3 -m venv .name_of_venv
-```
+## About
 
-## Requirements
+Toffu is a Python project originally developed to simplify
+geoprocessing and geocoding tasks, particularly for public
+health researchers.
 
-All requirements are in `requiremenst.txt`. To install you need run this command:
+The project was created as a learning initiative to explore
+geographic data processing, external APIs, and map visualization.
+
+## Original Features
+
+- Geographic data processing.
+- Address geocoding using Google Maps API.
+- Heatmap generation.
+- Geographic marker visualization.
+
+## Project Status
+
+| Aspect | Status |
+|---|---|
+| Purpose | Educational |
+| Lifecycle | Legacy |
+| Maintenance | Inactive |
+| Functionality | Unverified |
+| Compatibility | Unverified |
+| Production readiness | Not recommended |
+
+## Setup
+
+Run these commands from the repository root. Create and activate a virtual
+environment:
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
 ```
 
-## How to use `pre-commit`
+On Windows PowerShell:
 
-After install requirements, we need start pre-commit with:
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install the project dependencies:
+
+```bash
+python -m pip install -r requeriments.txt
+```
+
+To install the pre-commit hooks, run this once after installing the
+dependencies:
 
 ```bash
 pre-commit install
 ```
 
-This command need run **JUST ONE TIME**
-
-If you want run in all project:
+You can run the hooks manually against the whole project with:
 
 ```bash
 pre-commit run --all-files
 ```
 
-**BUT THIS COMMAND IS NOT NECESSARY** because before we commit the `pre-commit` will be run.
+## Usage
 
-## Basic usage
+Load an Excel file and geocode its addresses using a Google Maps API key:
 
 ```python
 import toffu as tf
 
-dataframe = tf.get_dataframe('filename')
-dataframe_withgeoinfo = tf.get_geoinformation(dataframe,key=googleAPIkey)
+dataframe = tf.get_dataframe("dados.xlsx")
+dataframe_with_geoinfo = tf.get_geoinformation(
+    dataframe, key="YOUR_GOOGLE_MAPS_API_KEY"
+)
 ```
 
-## Maps
+Create a heatmap and add markers to it:
 
 ```python
-import toffugeocode as tf
-import toffugeocode.mapa as tfm
+import toffu.mapa as tfm
 
-df = tfm.get_dataframe('filename')
-df_geo = tfm.get_geoinformation(dataframe,key=googleAPIkey)
-
-# heatmap is also stored @ mapa_heat.html
-mapa,contagem = tfm.get_heatmap(df_geo)
-
-tfm.set_markers(df_geo) # optional
+mapa, contagem = tfm.get_heatmap(dataframe_with_geoinfo)
+tfm.set_markers(mapa, dataframe_with_geoinfo)
 ```
+
+The heatmap and marker map are saved as `mapa_heat.html` and
+`mapa_markers.html` in the current directory.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
